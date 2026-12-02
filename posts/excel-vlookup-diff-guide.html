@@ -1,0 +1,35 @@
+<div class="nexiary-article prose prose-neutral max-w-none prose-headings:font-display prose-headings:text-ink prose-a:text-stamp prose-img:rounded-card"><p>毎月の新旧ファイル比較を、VLOOKUPやIF関数を組んで回している人は多いはずです。最初はうまくいく。でも、ある月に行がまとめて追加された瞬間に、シート全体が「不一致だらけ」になって破綻します。</p>
+<h2>VLOOKUP比較が破綻する3つの仕組み</h2>
+<ol>
+<li><strong>キーの重複</strong>：同じキーが複数行あると、常に対象は先頭行だけになります。重複行の変更は検出できません</li>
+<li><strong>行の増減で位置がずれる</strong>：行同士を位置で比べる作りにしていると、1行の追加で以降すべてが「変更」に見えます</li>
+<li><strong>型の違いで静かに不一致</strong>：見た目は同じ「1000」でも、数値と文字列では一致しません。エラーにならず、ただ「違う」という結果だけが残ります</li>
+</ol>
+<p>共通しているのは、<strong>間違っていることに気づく仕組みが、シートの中にない</strong>ことです。</p>
+<h2>判断基準：この3つのどれかに当てはまったら卒業</h2>
+<ul>
+<li>行数が数百行を超えてきた</li>
+<li>同じ比較を毎月繰り返している</li>
+<li>比較結果を上司・取引先に「確認済み」と言わなければならない</li>
+</ul>
+<p>逆に、数十行・一度きり・キーが一意な表なら、関数で十分です。道具は作業の規模で選ぶのが正解です。</p>
+<h2>卒業先の手順はシンプル</h2>
+<p>考え方は「セルを比べる」から「キーで行同士を突き合わせて、追加・削除・変更に分類する」へ変えるだけです。</p>
+<p><a href="https://nexiary-phi.vercel.app/tools/diffflow">DiffFlow</a>なら、新旧2ファイルを読み込むだけでこの分類が終わります。ファイルはブラウザ内だけで処理され、サーバーへ送信されないため、社内のファイルを扱う場面でも検討しやすい設計です。</p>
+<ul>
+<li>まず無料で試す → <a href="https://nexiary-phi.vercel.app/tools/diffflow">DiffFlow</a></li>
+<li>差分比較そのものの考え方から読みたい → <a href="https://nexiary-phi.vercel.app/posts/excel-diff-compare-guide">Excelの差分比較をやめる方法</a></li>
+<li>毎月繰り返す・ファイルが大きい → <a href="https://nexiary-phi.vercel.app/tools/diffflow/upgrade">DiffFlow Pro（月額980円）</a></li>
+</ul>
+<h2>まとめ</h2>
+<p>VLOOKUPは悪者ではありません。ただし「新旧比較」は、VLOOKUPが一番苦手とする条件（重複・増減・型違い）が揃いやすい作業です。破綻した月に半日溶かす前に、作業の規模に合った道具へ移るのが結果的に一番安上がりです。</p>
+<h2>関数で続ける場合の、最低限の事故防止策</h2>
+<p>規模が小さく関数で回す場合でも、次の3つを入れるだけで「静かに間違う」確率は大きく下がります。</p>
+<ol>
+<li><strong>キーの重複チェックを先に置く</strong>：COUNTIFでキーが2件以上ある行を洗い出してから比較を始める。重複がある時点で、その表は関数比較に向いていません</li>
+<li><strong>行数の突合を必ずする</strong>：新旧の行数が一致しているかを行数レベルで確認する。一致しないなら、セルの比較以前に「追加・削除がある」という事実が確定します</li>
+<li><strong>型を揃えてから比べる</strong>：数値と文字列が混在する列は、片方に寄せてから比較する。見た目が同じでも型が違えば不一致になるためです</li>
+</ol>
+<p>それでも毎月同じ作業を繰り返すなら、防止策を積むより道具を変える方が結果的に安く済みます。判断の分かれ目は「その比較結果に、自分の名前で責任を持つかどうか」です。</p></div>
+
+<p class="hatena-canonical-note" style="margin-top:2em;font-size:12px;color:#888;">この記事は <a href="https://nexiary-phi.vercel.app/posts/excel-vlookup-diff-guide" target="_blank" rel="noopener">Nexiary</a> に掲載した記事の転載です。</p>
