@@ -544,6 +544,11 @@
       "slug": "excel-price-revision-check-guide",
       "title": "価格改定のたびに起きる「旧価格のまま受注」を防ぐ｜改定前後の差分チェック手順",
       "postedAt": "2026-12-25T03:59:22.025Z"
+    },
+    {
+      "slug": "excel-vlookup-diff-guide",
+      "title": "Excelの新旧比較をVLOOKUPでやる限界｜行が増えた月に破綻する理由と代替手順",
+      "postedAt": "2026-12-26T03:57:58.500Z"
     }
   ]
 }
